@@ -1,0 +1,298 @@
+/* Variables y reseteo - Paleta Ejecutiva Lara */
+:root {
+  --color-primario: #7a1c2e;          /* Vino/bordo institucional */
+  --color-primario-hover: #5c1321;    /* Vino profundo al pasar el cursor */
+  --color-secundario: #1d5c46;        /* Verde esmeralda sobrio */
+  --color-dorado: #c8963e;            /* Dorado ejecutivo */
+  --color-ocre: #d9b36c;              /* Acento cálido para detalles/pie */
+  --color-fondo: #faf8f5;             /* Marfil limpio para secciones alternas */
+  --color-tarjeta: #ffffff;           /* Blanco puro */
+  --color-texto-oscuro: #1c1d1f;      /* Carbón tipográfico */
+  --color-texto-suave: #52565e;       /* Gris pizarra */
+  --color-borde: #e5dfd3;             /* Borde arena fino */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: var(--color-texto-oscuro);
+  background-color: var(--color-fondo);
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Encabezado institucional de 4 franjas */
+.banner-verde {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  border-bottom: 2px solid var(--color-dorado);
+}
+
+.banner-verde-titulo {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.8px;
+}
+
+.banner-verde-sub {
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: #e6f0ec;
+  letter-spacing: 0.3px;
+}
+
+.topbar-logos {
+  background-color: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.topbar-logos img {
+  height: 52px;
+  width: auto;
+  object-fit: contain;
+}
+
+.navbar.nav-roja {
+  background-color: var(--color-primario) !important;
+  border-bottom: 2px solid var(--color-primario-hover);
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.nav-roja .nav-link {
+  color: var(--color-tarjeta) !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-roja .nav-link:hover,
+.nav-roja .nav-link.active {
+  background-color: var(--color-primario-hover) !important;
+  color: var(--color-tarjeta) !important;
+  box-shadow: inset 0 -3px 0 var(--color-dorado);
+}
+
+.nav-search-btn {
+  transition: background-color 0.2s ease;
+}
+
+.nav-search-btn:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.subbar-meta {
+  background-color: #26282b;
+  color: #e2e5e9;
+  font-size: 0.85rem;
+}
+
+.social-boxes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: #3a3d42;
+  color: var(--color-tarjeta);
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-boxes a:hover {
+  background-color: var(--color-dorado);
+  color: var(--color-texto-oscuro);
+}
+
+/* Secciones en Zig-zag */
+.z-hero {
+  padding: 4.5rem 0;
+  background: linear-gradient(180deg, var(--color-fondo) 0%, var(--color-tarjeta) 100%);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.z-section {
+  padding: 4rem 0;
+  background-color: var(--color-tarjeta);
+}
+
+.alt-bg {
+  background-color: var(--color-fondo);
+  border-top: 1px solid var(--color-borde);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.z-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+/* Invierte visualmente el orden en escritorio sin alterar la lectura HTML */
+.z-reverse .z-media {
+  order: 1;
+}
+
+.z-reverse .z-text {
+  order: 2;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-secundario);
+  background-color: rgba(29, 92, 70, 0.1);
+  padding: 0.25rem 0.65rem;
+  border-left: 3px solid var(--color-dorado);
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 0.75rem;
+}
+
+.z-text h1 {
+  font-size: 2.6rem;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--color-texto-oscuro);
+}
+
+.z-text h2 {
+  font-size: 2rem;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  color: var(--color-texto-oscuro);
+}
+
+.z-text p {
+  font-size: 1.08rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 1.75rem;
+}
+
+.z-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 2px solid var(--color-borde);
+  box-shadow: 0 16px 30px -10px rgba(28, 29, 31, 0.14);
+  display: block;
+  object-fit: cover;
+}
+
+/* Botones de acción (final del recorrido en Z) */
+.btn-primary,
+.btn-outline {
+  display: inline-block;
+  padding: 0.85rem 1.65rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--color-primario);
+  color: var(--color-tarjeta);
+  border: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primario-hover);
+  color: var(--color-tarjeta);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--color-secundario);
+  color: var(--color-secundario);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-secundario);
+  color: var(--color-tarjeta);
+}
+
+/* Pie de página */
+.footer-custom {
+  background-color: var(--color-texto-oscuro);
+  color: var(--color-tarjeta);
+  border-top: 4px solid var(--color-dorado);
+  padding: 2rem 0 1.25rem;
+  margin-top: auto;
+}
+
+.titulo-pie {
+  font-weight: 700;
+  color: var(--color-dorado);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.4px;
+}
+
+.footer-custom p {
+  margin: 0;
+  color: #e2e5e9;
+  font-size: 0.95rem;
+}
+
+.footer-separador {
+  border-color: rgba(255, 255, 255, 0.16);
+  margin: 1.25rem 0 0.75rem;
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* Responsivo: en móvil siempre queda texto arriba e imagen abajo */
+@media (max-width: 768px) {
+  .topbar-logos img {
+    height: 36px;
+  }
+
+  .banner-verde-titulo {
+    font-size: 0.95rem;
+  }
+
+  .nav-roja .nav-link {
+    padding: 0.65rem 1rem !important;
+  }
+
+  .z-row {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .z-reverse .z-text {
+    order: 1;
+  }
+
+  .z-reverse .z-media {
+    order: 2;
+  }
+
+  .z-text h1 {
+    font-size: 2rem;
+  }
+
+  .z-text h2 {
+    font-size: 1.65rem;
+  }
+}

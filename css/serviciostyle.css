@@ -1,0 +1,405 @@
+/* Variables y reseteo básico - Paleta Ejecutiva Lara */
+:root {
+  --color-primario: #7a1c2e;          /* Vino/bordo institucional */
+  --color-primario-hover: #5c1321;    /* Vino profundo al pasar el cursor */
+  --color-primario-suave: rgba(122, 28, 46, 0.12);
+  --color-secundario: #1d5c46;        /* Verde esmeralda sobrio */
+  --color-dorado: #c8963e;            /* Dorado ejecutivo */
+  --color-ocre: #d9b36c;              /* Acento cálido para detalles/pie */
+  --color-fondo: #faf8f5;             /* Marfil limpio */
+  --color-tarjeta: #ffffff;           /* Blanco puro para tarjetas y modales */
+  --color-texto-oscuro: #1c1d1f;      /* Carbón tipográfico */
+  --color-texto-suave: #52565e;       /* Gris pizarra */
+  --color-borde: #e5dfd3;             /* Borde arena fino */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto-oscuro);
+  line-height: 1.6;
+}
+
+p {
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Navegación */
+/* Franja 1: Superior con logos */
+.topbar-logos {
+  background-color: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.topbar-logos img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Franja 2: Barra superior ejecutiva en verde esmeralda sobrio */
+.banner-verde {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  border-bottom: 2px solid var(--color-dorado);
+}
+
+.banner-verde-titulo {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.8px;
+}
+
+.banner-verde-sub {
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: #e6f0ec;
+  letter-spacing: 0.3px;
+}
+
+/* Franja 3: Navegación principal en vino ejecutivo */
+.nav-roja {
+  background-color: var(--color-primario);
+  border-bottom: 2px solid var(--color-primario-hover);
+}
+
+.nav-roja .nav-link {
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-roja .nav-link:hover,
+.nav-roja .nav-link.active {
+  background-color: var(--color-primario-hover);
+  box-shadow: inset 0 -3px 0 var(--color-dorado);
+}
+
+.nav-search-btn {
+  transition: background-color 0.2s ease;
+}
+
+.nav-search-btn:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Franja 4: Barra gris carbón de fecha y accesos */
+.subbar-meta {
+  background-color: #26282b;
+  color: #e2e5e9;
+  font-size: 0.85rem;
+}
+
+.social-boxes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: #3a3d42;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-boxes a:hover {
+  background-color: var(--color-dorado);
+  color: var(--color-texto-oscuro);
+}
+
+@media (max-width: 768px) {
+  .topbar-logos img {
+    height: 36px;
+  }
+
+  .banner-verde-titulo {
+    font-size: 0.95rem;
+  }
+
+  .nav-roja .nav-link {
+    padding: 0.65rem 1rem !important;
+  }
+}
+
+/* Encabezado de sección */
+.cards-section {
+  padding: 3.5rem 0;
+  background: linear-gradient(180deg, var(--color-fondo) 0%, var(--color-tarjeta) 420px);
+}
+
+.section-header {
+  max-width: 650px;
+  margin-bottom: 2.5rem;
+}
+
+.section-header h1 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  color: var(--color-texto-oscuro);
+}
+
+.section-header p {
+  font-size: 1.05rem;
+  color: var(--color-texto-suave);
+}
+
+/* Cuadrícula de Tarjetas o Bloques */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background-color: var(--color-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-dorado);
+  border-radius: 12px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 14px rgba(28, 29, 31, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 26px -10px rgba(28, 29, 31, 0.14);
+  border-color: var(--color-primario);
+  border-top-color: var(--color-primario);
+}
+
+.card-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario);
+  border: 1px solid rgba(122, 28, 46, 0.2);
+  font-weight: 700;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.card h2 {
+  font-size: 1.25rem;
+  margin-bottom: 0.6rem;
+  color: var(--color-texto-oscuro);
+}
+
+.card p {
+  font-size: 0.975rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 1.5rem;
+}
+
+.card-link {
+  font-weight: 600;
+  color: var(--color-primario);
+  text-decoration: none;
+  font-size: 0.95rem;
+  align-self: flex-start;
+  transition: color 0.2s ease;
+}
+
+.card-link:hover {
+  color: var(--color-primario-hover);
+}
+
+/* Pie de página */
+.footer-custom {
+  background-color: var(--color-texto-oscuro);
+  color: var(--color-tarjeta);
+  border-top: 4px solid var(--color-dorado);
+  padding: 2rem 0 1.25rem;
+  margin-top: auto;
+}
+
+.titulo-pie {
+  font-weight: 700;
+  color: var(--color-dorado);
+  margin-bottom: 0.35rem;
+}
+
+.footer-custom p {
+  margin: 0;
+  color: #e2e5e9;
+  font-size: 0.95rem;
+}
+
+.footer-separador {
+  border-color: rgba(255, 255, 255, 0.16);
+  margin: 1.25rem 0 0.75rem;
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* Diseño estable de fotos del carrusel */
+.carousel-item img {
+  height: 400px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.logos-marquee {
+  overflow: hidden;
+  background-color: var(--color-tarjeta);
+  border-top: 1px solid var(--color-borde);
+  padding: 1.25rem 0;
+}
+
+.logos-track {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  width: max-content;
+  animation: desplazar-logos 22s linear infinite;
+}
+
+.logos-marquee:hover .logos-track {
+  animation-play-state: paused;
+}
+
+.logos-track img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@keyframes desplazar-logos {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Diálogos modales con scroll vertical interno */
+dialog.dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: min(92vw, 680px);
+  max-height: 85vh;
+  border: none;
+  border-top: 5px solid var(--color-primario);
+  border-radius: 12px;
+  padding: 0;
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto-oscuro);
+  box-shadow: 0 25px 50px -12px rgba(28, 29, 31, 0.35);
+  overflow: hidden;
+}
+
+dialog.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-header,
+.dialog-footer {
+  padding: 1rem 1.5rem;
+  background-color: var(--color-tarjeta);
+  flex-shrink: 0;
+}
+
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.dialog-title {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-primario);
+}
+
+.dialog-body {
+  padding: 1.25rem 1.5rem;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  border-top: 1px solid var(--color-borde);
+  background-color: var(--color-fondo);
+}
+
+.btn-solid {
+  border: none;
+  border-radius: 8px;
+  padding: 0.55rem 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-solid.theme-primary {
+  background-color: var(--color-primario);
+  color: #ffffff;
+}
+
+.btn-solid.theme-primary:hover {
+  background-color: var(--color-primario-hover);
+}
+
+.btn-solid.theme-secondary {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+}
+
+.btn-solid.theme-secondary:hover {
+  background-color: #154534;
+}
+
+/* Responsivo: Tablets y Móviles */
+@media (max-width: 992px) {
+  .cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .section-header h1 {
+    font-size: 1.85rem;
+  }
+}

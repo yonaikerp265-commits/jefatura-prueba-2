@@ -1,0 +1,97 @@
+/* Evitar desbordamiento horizontal en pantallas pequeñas */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Ajuste de logos en barra de navegación */
+.nav-logos {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.nav-content img {
+  width: auto;
+  height: 48px;
+  max-width: 95px;
+  object-fit: contain;
+}
+
+/* Altura estable para imágenes del carrusel */
+.carousel-item img {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Diseño Responsivo para Teléfonos y Tablets */
+@media (max-width: 768px) {
+  .nav-content {
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0 1rem;
+  }
+
+  .nav-logos {
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  .nav-content img {
+    height: 34px;
+    max-width: 68px;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.85rem;
+    width: 100%;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+  }
+
+  .nav-links a {
+    font-size: 0.9rem;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .nav-links a.inicio,
+  .nav-links a.servicios {
+    padding: 0.35rem 0.85rem;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    text-align: center;
+  }
+
+  .hero-media {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .carousel-item img {
+    height: 220px;
+  }
+
+  .hero-content h1 {
+    font-size: 1.85rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+}

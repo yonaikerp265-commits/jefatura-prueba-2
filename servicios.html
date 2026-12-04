@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Servicios y Bloques - Jefatura Civil Parroquia Unión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/serviciostyle.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <!-- Encabezado Institucional por franjas -->
+  <header class="site-header">
+    <!-- Franja superior verde -->
+    <div class="banner-verde">
+      <div class="container text-center py-2">
+        <span class="banner-verde-titulo">JEFATURA CIVIL - PARROQUIA UNIÓN</span>
+        <small class="d-block banner-verde-sub">Atención y Servicio al Ciudadano</small>
+      </div>
+    </div>
+
+    <!-- Franja de cintillos / logos -->
+    <div class="topbar-logos">
+      <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3 py-2">
+        <div class="d-flex align-items-center flex-wrap justify-content-center gap-4 mx-auto">
+          <img src="fotos/sintillo1.png" alt="República Bolivariana de Venezuela">
+          <img src="fotos/sintillo2.png" alt="Gobierno Bolivariano de Lara">
+          <img src="fotos/sintillo3.png" alt="Cintillo Institucional 3">
+          <img src="fotos/sintillo4.png" alt="Cintillo Institucional 4">
+          <img src="fotos/sintillo5.png" alt="Cintillo Institucional 5">
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de navegación roja -->
+    <nav class="navbar navbar-expand-lg navbar-dark nav-roja py-0">
+      <div class="container">
+        <button class="navbar-toggler my-2 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navInstitucional" aria-controls="navInstitucional" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="navInstitucional">
+          <ul class="navbar-nav text-uppercase fw-bold">
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="index.html">INICIO</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-3 py-3" href="servicios.html">SERVICIOS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="nosotros.html">NOSOTROS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="contactos.html">CONTACTO</a>
+            </li>
+          </ul>
+
+          <a href="servicios.html" class="nav-search-btn px-3 py-3 text-white text-decoration-none" aria-label="Buscar trámites">
+            🔍
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Barra gris: fecha e íconos sociales -->
+    <div class="subbar-meta">
+      <div class="container d-flex align-items-center justify-content-between py-1">
+        <span id="fecha-actual" class="fecha-texto">miércoles, diciembre 2, 2026</span>
+        <div class="social-boxes d-flex align-items-center gap-1">
+          <a href="https://www.instagram.com/jefaturacivildeunion?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="contactos.html" aria-label="Contacto">✉</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Sección de Tarjetas / Bloques -->
+  <main class="cards-section">
+    <div class="container">
+      <div class="section-header">
+        <h1>Nuestros Servicios</h1>
+        <p>Selecciona la categoría o trámite que necesitas consultar de forma rápida y organizada.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Tarjeta 1: Fe de Vida -->
+        <article class="card">
+          <div class="card-badge">01</div>
+          <h2>REQUISITOS DE FE DE VIDA</h2>
+          <p>Nota: Deberán traer estampillas de una unidad tributaria (1 U.T) los caballeros de 60 años o menos y las damas de 55 años o menos</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('invokerDialog').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="invokerDialog" aria-labelledby="invokerDialogLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="invokerDialogLabel">Fe de Vida</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('invokerDialog').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <p>Solicitud dirigida al jefe civil de la parroquia</p>
+              <p>Copia de la cédula de identidad del solicitante</p>
+              <p>Copia de cédula de 2 testigos (deben estar presentes)</p>
+
+              <h5>Pacientes oncológicos, diálisis, solicitud de medicamentos, pacientes IVSS</h5>
+              <p>Solicitud dirigida al jefe civil de la parroquia</p>
+              <p>Copia de la cédula de identidad del solicitante</p>
+              <p>Copia de cédula de 2 testigos (deben estar presentes)</p>
+              <p>Informe médico del solicitante obligatorio (legible y vigente)</p>
+              <p>Si no puede trasladarse el solicitante deben consignar carta aval del consejo comunal</p>
+              <p>Ficha del Seguro Social</p>
+
+              <h5>Pensión de sobreviviente</h5>
+              <p>Solicitud dirigida al jefe civil de la parroquia</p>
+              <p>Una (01) copia de la cédula de identidad del solicitante</p>
+              <p>Copia de cédula de 2 testigos (deben estar presentes)</p>
+              <p>Una (01) copia del Acta de Defunción</p>
+              <p>Una (01) copia del Acta de Matrimonio</p>
+
+              <h5>Trabajadores</h5>
+              <p>Solicitud dirigida al jefe civil de la parroquia</p>
+              <p>Una (01) copia de la cédula de identidad del solicitante</p>
+              <p>Copia de cédula de 2 testigos (deben estar presentes)</p>
+              <p>Constancia de trabajo del ente al que pertenece</p>
+
+              <h5>Jubilados y pensionados</h5>
+              <p>Solicitud dirigida al jefe civil de la parroquia</p>
+              <p>Una (01) copia de la cédula de identidad del solicitante</p>
+              <p>Copia de cédula de 2 testigos (deben estar presentes)</p>
+              <p>Constancia de egreso o cuenta individual</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('invokerDialog').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 2: Fe de Vida Menores de Edad -->
+        <article class="card">
+          <div class="card-badge">02</div>
+          <h2>Requisitos de Fe de Vida — Menores de Edad</h2>
+          <p>Nota: Únicamente se admitirá que la solicitud de esta constancia sea efectuada por una persona diferente a la beneficiaria (por un tercero), cuando esta por razones de salud, de edad avanzada o cualquier otro, se le imposibilite su movilización a esta Jefatura Civil; en este caso, se habilitará previa coordinación, que un funcionario se traslade hasta el lugar.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('fedevida2').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="fedevida2" aria-labelledby="fedevida2Label">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="fedevida2Label">Fe de Vida — Menor de Edad</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('fedevida2').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <p>Solicitud dirigida al jefe civil de la parroquia</p>
+              <p>Copia de cédula de 2 testigos (deben estar presentes)</p>
+              <p>Una copia (01) fotostática de la Cédula de Identidad del Representante legal</p>
+              <p>Presentar original y consignar una (01) copia fotostática de la Partida de Nacimiento del niño, niña o adolescente.</p>
+              <p>El niño, niña o adolescente deberá estar presente para el momento del otorgamiento de dicha constancia, exceptuando los casos en que se encuentren fuera del territorio nacional o de grave estado de salud, previa verificación de los soportes (Ejemplo: Pasaporte, Informe Médico, entre otros).</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('fedevida2').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 3: Desempleo -->
+        <article class="card">
+          <div class="card-badge">03</div>
+          <h2>REQUISITOS DESEMPLEO</h2>
+          <p>Nota: Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalDesempleo').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalDesempleo" aria-labelledby="modalDesempleoLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalDesempleoLabel">Requisitos Desempleo</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalDesempleo').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Solicitud dirigida al jefe civil de la parroquia.</li>
+                <li>Cédula de identidad original y una (01) copia del beneficiario.</li>
+                <li>Una (01) copia fotostática de la cédula de identidad de dos (02) testigos (no familiares), los cuales deberán estar presentes para el otorgamiento con el fin de firmar la constancia.</li>
+                <li>Una (01) copia del Registro de Información Fiscal (RIF) o carta de residencia emitida por el consejo comunal.</li>
+                <li>Dos (02) referencias personales que no sean familiares.</li>
+                <li>Dos (02) timbres fiscales de 1 U.T.</li>
+              </ul>
+              <p><strong>Nota:</strong> Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalDesempleo').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 4: Visto Bueno -->
+        <article class="card">
+          <div class="card-badge">04</div>
+          <h2>REQUISITOS VISTO BUENO</h2>
+          <p>Permisos y avales para actividades, eventos, espectáculos o cierres de vía en la parroquia.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalVistoBueno').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalVistoBueno" aria-labelledby="modalVistoBuenoLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalVistoBuenoLabel">Requisitos Visto Bueno</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalVistoBueno').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <h5>Actividades aplicables</h5>
+              <p>Talento en vivo, verbena pro fondo, fiesta patronal, tamunangues, operación pote, toros coleados, exposiciones, maratones, sound-cars, piques fangueros, actividades religiosas, culturales y deportivas, promociones, certámenes y diversiones públicas y espectáculos.</p>
+
+              <h5>Requisitos</h5>
+              <ul>
+                <li>Solicitud dirigida al jefe civil de la parroquia (indicar: lugar, fecha, hora y duración, naturaleza de la actividad, responsable, entre otros datos).</li>
+                <li>Si la tramitación la va a efectuar una persona distinta al beneficiario (un tercero), este deberá consignar adicionalmente:
+                  <ul>
+                    <li>a- Copia fotostática de su cédula de identidad.</li>
+                    <li>b- Autorización firmada y con la estampa de las huellas dactilares del beneficiario.</li>
+                  </ul>
+                </li>
+                <li>Una (01) copia fotostática de la cédula de identidad del beneficiario, quien también es el responsable del evento.</li>
+                <li>Aval del consejo comunal, con sellos húmedos y números telefónicos de los firmantes.</li>
+                <li>Copia fotostática del permiso del Cuerpo de Bomberos del local, club, establecimiento, salón de fiestas, entre otros, y autorización de Protección Civil (esta última solo para cuando se provea un aforo superior de mil (1000) personas; en todo caso, deberá especificar si va a hacer uso de fuegos artificiales).</li>
+                <li>Copia fotostática del contrato de arrendamiento o cualquier otro instrumento que demuestre la relación arrendaticia entre el promotor del evento y/o diversión pública y el poseedor del local, club, estadio, entre otros, en donde se vaya a efectuar el evento (si es el caso); de ser propio, copia del documento de propiedad o cualquier otro documento que demuestre su posesión.</li>
+                <li>Copia fotostática del permiso emitido por la AMTT (en el caso de cierre total o parcial de calles u obstaculización de vías públicas, incluyendo operación pote).</li>
+                <li>Copia fotostática de la autorización de la Asociación de Coleos del Estado Lara (casos para los que aplica: toros coleados, peleas de gallo, entre otros).</li>
+                <li>Copia fotostática de la autorización del I.N.S.A.I., en su defecto, informe médico veterinario actualizado (solo para toros coleados, eventos caninos).</li>
+                <li>En caso de pro-fondo: copia fotostática de informe médico del beneficiario y copia de la cédula de identidad.</li>
+                <li>Dos (02) timbres fiscales de 1 U.T.</li>
+              </ul>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalVistoBueno').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 5: Constancia de Permiso de Mudanza -->
+        <article class="card">
+          <div class="card-badge">05</div>
+          <h2>CONSTANCIA DE PERMISO DE MUDANZA</h2>
+          <p>Autorización para el traslado de bienes muebles dentro o desde la parroquia.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalMudanza').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalMudanza" aria-labelledby="modalMudanzaLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalMudanzaLabel">Constancia de Permiso de Mudanza</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalMudanza').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Solicitud dirigida al jefe civil de la parroquia (llenar el formato):
+                  <ul>
+                    <li>a- Datos personales del propietario de los bienes y autorización para el traslado.</li>
+                    <li>b- Datos personales del chofer y datos del vehículo.</li>
+                    <li>c- Lugar de partida de los bienes.</li>
+                    <li>d- Lugar de destino de los bienes.</li>
+                  </ul>
+                </li>
+                <li>Una (01) copia fotostática de la cédula de identidad del beneficiario, quien también es el responsable de la mudanza.</li>
+                <li>Una (01) copia fotostática de la cédula del chofer del vehículo.</li>
+                <li>Una (01) copia fotostática del certificado de vehículo, carnet de circulación y/o registro del vehículo.</li>
+                <li>Una (01) copia fotostática del recibo de algún servicio público vigente (agua, luz, teléfono, cable), del Registro de Información Fiscal (RIF) donde se evidencie el sitio de donde va a salir la mudanza con los bienes.</li>
+                <li>Inventario de los bienes muebles, el cual deberá ser suscrito por el propietario de dichos bienes y por dos (02) testigos del acto (anexar copia de sus cédulas de identidad).</li>
+                <li>Dos (02) timbres fiscales de 1 U.T.</li>
+              </ul>
+
+              <h5>Tramitada por un tercero</h5>
+              <ul>
+                <li>Si la tramitación y solicitud del permiso la va a efectuar una persona distinta al propietario de los bienes muebles (un tercero), este deberá consignar adicionalmente:
+                  <ul>
+                    <li>a- Copia fotostática de su cédula de identidad.</li>
+                    <li>b- Poder debidamente autenticado (en copia fotostática), en su defecto, autorización firmada y con la estampa de las huellas dactilares del beneficiario.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalMudanza').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 6: Solvencia Moral -->
+        <article class="card">
+          <div class="card-badge">06</div>
+          <h2>REQUISITOS SOLVENCIA MORAL</h2>
+          <p>Nota: Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalSolvencia').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalSolvencia" aria-labelledby="modalSolvenciaLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalSolvenciaLabel">Requisitos Solvencia Moral</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalSolvencia').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Solicitud dirigida al jefe civil de la parroquia.</li>
+                <li>Cédula de identidad original y una (01) copia del solicitante.</li>
+                <li>Aval de buena conducta emitido por el consejo comunal y debe ir firmado por el vocero de hábitat, vocero de finanzas y representante CLAP; dos de estos firmantes deben asistir a la jefatura civil con una (01) copia de cédula.</li>
+                <li>Una (01) copia del Registro de Información Fiscal (RIF).</li>
+                <li>Carta de residencia emitida por el consejo comunal.</li>
+                <li>Dos (02) timbres fiscales de 1 U.T.</li>
+              </ul>
+              <p><strong>Nota:</strong> Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalSolvencia').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 7: Constancia de Trabajo Particular -->
+        <article class="card">
+          <div class="card-badge">07</div>
+          <h2>CONSTANCIA DE TRABAJO PARTICULAR</h2>
+          <p>Nota: Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalTrabajo').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalTrabajo" aria-labelledby="modalTrabajoLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalTrabajoLabel">Constancia de Trabajo Particular</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalTrabajo').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Solicitud dirigida al Jefe Civil.</li>
+                <li>Una (1) copia de la cédula del solicitante.</li>
+                <li>Declaración jurada de ingresos mensuales y de dónde provienen.</li>
+                <li>RIF actualizado o constancia de residencia vigente.</li>
+                <li>Dos referencias personales que no sean familiares.</li>
+                <li>Dos (2) testigos (no familiares), los cuales deberán estar presentes para el otorgamiento con el fin de firmar la constancia.</li>
+                <li>Dos (2) timbres fiscales de 1 U.T.</li>
+              </ul>
+              <p><strong>Nota:</strong> Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalTrabajo').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 8: Constancia de Viudez -->
+        <article class="card">
+          <div class="card-badge">08</div>
+          <h2>CONSTANCIA DE VIUDEZ</h2>
+          <p>Nota: Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalViudez').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalViudez" aria-labelledby="modalViudezLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalViudezLabel">Constancia de Viudez</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalViudez').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Solicitud dirigida al jefe civil de la parroquia.</li>
+                <li>Una (1) copia de la cédula de identidad del beneficiario.</li>
+                <li>Una (1) copia de cédula de dos testigos (no familiares), los cuales deberán estar presentes para el otorgamiento con el fin de firmar la constancia.</li>
+                <li>Una (01) copia del Registro de Información Fiscal (RIF) o constancia de residencia vigente.</li>
+                <li>Presentar original y consignar una (1) copia fotostática del acta de matrimonio entre el causante y el solicitante.</li>
+                <li>Presentar original y consignar una (1) copia fotostática del acta de defunción.</li>
+                <li>Dos (02) timbres fiscales de 1 U.T.</li>
+              </ul>
+              <p><strong>Nota:</strong> Únicamente podrá gestionar esta constancia la persona beneficiaria.</p>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalViudez').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 9: Asiento Permanente -->
+        <article class="card">
+          <div class="card-badge">09</div>
+          <h2>REQUISITOS PARA ASIENTO PERMANENTE</h2>
+          <p>Recaudos para constancia de residencia permanente del causante y herederos en el inmueble.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalAsiento').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalAsiento" aria-labelledby="modalAsientoLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalAsientoLabel">Requisitos para Asiento Permanente</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalAsiento').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Solicitud dirigida al jefe civil de la parroquia.</li>
+                <li>Una copia de la cédula de identidad de cada uno de los beneficiarios (herederos).</li>
+                <li>Una copia de la partida de nacimiento de cada uno de los beneficiarios (herederos).</li>
+                <li>Original de la constancia de residencia vigente del causante (difunto) que residió en el inmueble y de sus herederos que habitan en dicha propiedad. Estas constancias deberán ser emitidas preferiblemente por: jefatura civil, registro civil, consejo comunal, asociación de vecinos, junta de condominio u otra organización comunitaria; a falta de todas estas, podrá ser suscrita por no menos de cinco (5) vecinos, indicando los nombres completos, dirección y número telefónico (local) de los otorgantes y del beneficiario (anexar copia fotostática de las cédulas de identidad y recibo de servicio público a nombre de los firmantes).</li>
+                <li>Una (01) copia fotostática de la cédula de identidad y del acta de registro de defunción del causante.</li>
+                <li>Consignar una (01) copia fotostática y presentar original del documento de propiedad de la vivienda en que estuvo residenciado el causante y que constituía su asiento permanente.</li>
+                <li>Una (01) copia fotostática del documento que demuestre el interés legítimo existente entre el causante y el o los solicitantes (ejemplo: partida de nacimiento, acta de matrimonio, entre otros).</li>
+                <li>Si existen varios herederos que vivan y residan en el inmueble objeto del asiento permanente, estos deberán autorizar a uno solo de ellos para que solicite y lleve a cabo la tramitación de la constancia. Al efecto deberá consignar:
+                  <ul>
+                    <li>Presentar original y consignar una (01) copia fotostática del poder debidamente autenticado; en su defecto, autorización firmada y estampada con las huellas dactilares de los beneficiarios (herederos).</li>
+                  </ul>
+                </li>
+                <li>Si dentro de los herederos que residen en el inmueble hay adolescentes, estos deberán ser representados por sus representantes legales; al efecto tendrán que presentar:
+                  <ul>
+                    <li>Original y una (01) copia fotostática de la partida de nacimiento y cédula de identidad del adolescente y de su representante legal.</li>
+                    <li>Todos los demás requisitos exigidos para los otros herederos.</li>
+                  </ul>
+                </li>
+                <li>Una (01) copia fotostática de la cédula de identidad de dos (02) testigos no familiares.</li>
+                <li>Dos (02) timbres fiscales de 1 U.T.</li>
+              </ul>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalAsiento').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+
+        <!-- Tarjeta 10: Constancia Grupo Familiar -->
+        <article class="card">
+          <div class="card-badge">10</div>
+          <h2>Constancia Grupo Familiar</h2>
+          <p>Anexo a los requisitos debe presentar una solicitud al Jefe Civil.</p>
+          <button type="button" class="btn-solid theme-primary" onclick="document.getElementById('modalGrupoFamiliar').showModal()">
+            Ver detalles
+          </button>
+
+          <dialog class="dialog" id="modalGrupoFamiliar" aria-labelledby="modalGrupoFamiliarLabel">
+            <div class="dialog-header">
+              <h2 class="dialog-title" id="modalGrupoFamiliarLabel">Constancia Grupo Familiar</h2>
+              <button type="button" class="btn-close" onclick="document.getElementById('modalGrupoFamiliar').close()" aria-label="Cerrar"></button>
+            </div>
+            <div class="dialog-body">
+              <ul>
+                <li>Copia de Cédula del Interesado</li>
+                <li>Copia de RIF</li>
+                <li>Carga familiar (acta de nacimiento)</li>
+                <li>Estampilla de Ultralara</li>
+                <li>2 Testigos (no familiares)</li>
+                <li>Copia de Cédula del Interesado
+                  <ul>
+                    <li>Presentar original y consignar una (01) copia fotostática del poder debidamente autenticado; en su defecto, autorización firmada y estampada con las huellas dactilares de los beneficiarios (herederos).</li>
+                  </ul>
+                </li>
+                <li>Si dentro de los herederos que residen en el inmueble hay adolescentes, estos deberán ser representados por sus representantes legales; al efecto tendrán que presentar:
+                  <ul>
+                    <li>Original y una (01) copia fotostática de la partida de nacimiento y cédula de identidad del adolescente y de su representante legal.</li>
+                    <li>Todos los demás requisitos exigidos para los otros herederos.</li>
+                  </ul>
+                </li>
+              </ul>
+            </div>
+            <div class="dialog-footer">
+              <button type="button" class="btn-solid theme-secondary" onclick="document.getElementById('modalGrupoFamiliar').close()">Cerrar</button>
+            </div>
+          </dialog>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <h6 class="titulo-pie">Jefatura Civil - Parroquia Unión</h6>
+          <p>Atención e Información Ciudadana - Barquisimeto, Estado Lara</p>
+        </div>
+
+        <div class="col-md-4 contactos-pie">
+          <a href="https://www.instagram.com/jefaturacivildeunion?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+            <p>@jefaturacivildeunion</p>
+          </a>
+        </div>
+        <div class="col-md-2 contactos-pie">
+          <p>+58 426-7537692</p>
+        </div>
+      </div>
+
+      <hr class="footer-separador">
+      <p class="footer-copy">© 2026 Jefatura Civil Parroquia Unión</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const fechaEl = document.getElementById("fecha-actual");
+    if (fechaEl) {
+      const hoy = new Date();
+      fechaEl.textContent = hoy.toLocaleDateString("es-VE", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+  </script>
+</body>
+</html>

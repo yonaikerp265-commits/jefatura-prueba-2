@@ -1,0 +1,349 @@
+/* Reseteo básico y variables - Paleta Ejecutiva Lara */
+:root {
+  --color-primario: #7a1c2e;          /* Vino/bordo institucional del emblema */
+  --color-primario-hover: #5c1321;    /* Vino profundo al pasar el cursor */
+  --color-secundario: #1d5c46;        /* Verde esmeralda sobrio de la base */
+  --color-dorado: #c8963e;            /* Dorado ejecutivo del resplandor */
+  --color-fondo: #faf8f5;             /* Marfil limpio para contrastes suaves */
+  --color-tarjeta: #ffffff;           /* Blanco puro para superficies */
+  --color-texto-oscuro: #1c1d1f;      /* Carbón tipográfico del logo */
+  --color-texto-suave: #52565e;       /* Gris pizarra para textos secundarios */
+  --color-borde: #e5dfd3;             /* Borde arena fino y elegante */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  color: var(--color-texto-oscuro);
+  background-color: var(--color-tarjeta);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Navegación */
+/* Franja 1: Superior con cintillos y logos */
+.topbar-logos {
+  background-color: var(--color-tarjeta);
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.topbar-logos img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* Franja 2: Barra superior ejecutiva en verde esmeralda sobrio */
+.banner-verde {
+  background-color: var(--color-secundario);
+  color: #ffffff;
+  border-bottom: 2px solid var(--color-dorado);
+}
+
+.banner-verde-titulo {
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: 0.8px;
+}
+
+.banner-verde-sub {
+  font-weight: 500;
+  font-size: 0.82rem;
+  color: #e6f0ec;
+  letter-spacing: 0.3px;
+}
+
+/* Franja 3: Navegación principal en vino ejecutivo */
+.nav-roja {
+  background-color: var(--color-primario);
+  border-bottom: 2px solid var(--color-primario-hover);
+}
+
+.nav-roja .nav-link {
+  color: #ffffff !important;
+  font-size: 0.85rem;
+  letter-spacing: 0.6px;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.nav-roja .nav-link:hover,
+.nav-roja .nav-link.active {
+  background-color: var(--color-primario-hover);
+  box-shadow: inset 0 -3px 0 var(--color-dorado);
+}
+
+.nav-search-btn {
+  transition: background-color 0.2s ease;
+}
+
+.nav-search-btn:hover {
+  background-color: var(--color-primario-hover);
+}
+
+/* Franja 4: Barra gris carbón de fecha y accesos */
+.subbar-meta {
+  background-color: #26282b;
+  color: #e2e5e9;
+  font-size: 0.85rem;
+}
+
+.social-boxes a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  background-color: #3a3d42;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.social-boxes a:hover {
+  background-color: var(--color-dorado);
+  color: #1c1d1f;
+}
+
+@media (max-width: 768px) {
+  .topbar-logos img {
+    height: 36px;
+  }
+
+  .banner-verde-titulo {
+    font-size: 0.95rem;
+  }
+
+  .nav-roja .nav-link {
+    padding: 0.65rem 1rem !important;
+  }
+}
+
+/* Sección Hero */
+h1 {
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.hero {
+  min-height: calc(100vh - 180px);
+  display: flex;
+  align-items: center;
+  padding: 3rem 0;
+  background: linear-gradient(180deg, var(--color-fondo) 0%, var(--color-tarjeta) 100%);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.hero-media img {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 3px solid var(--color-tarjeta);
+  box-shadow: 0 20px 25px -5px rgba(28, 29, 31, 0.12);
+  display: block;
+  object-fit: cover;
+}
+
+.hero-content h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 1.25rem;
+  color: var(--color-texto-oscuro);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-content p {
+  font-size: 1.125rem;
+  color: var(--color-texto-suave);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+/* Botones personalizados */
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn-custom-primary,
+.btn-custom-secondary {
+  padding: 0.875rem 1.75rem;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-custom-primary {
+  background-color: var(--color-primario);
+  color: var(--color-tarjeta);
+  border: 1px solid var(--color-primario);
+}
+
+.btn-custom-primary:hover {
+  background-color: var(--color-primario-hover);
+  border-color: var(--color-primario-hover);
+  color: var(--color-tarjeta);
+  transform: translateY(-2px);
+}
+
+.btn-custom-secondary {
+  background-color: var(--color-tarjeta);
+  color: var(--color-texto-oscuro);
+  border: 1px solid var(--color-dorado);
+}
+
+.btn-custom-secondary:hover {
+  background-color: var(--color-dorado);
+  color: #ffffff;
+}
+
+/* Pie de página (Footer) */
+.footer-custom {
+  background-color: var(--color-texto-oscuro);
+  color: var(--color-tarjeta);
+  border-top: 4px solid var(--color-dorado);
+  padding: 2rem 0 1.25rem;
+  margin-top: auto;
+}
+
+.titulo-pie {
+  font-weight: 700;
+  color: var(--color-dorado);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.4px;
+}
+
+.footer-custom p {
+  margin: 0;
+  color: #e2e5e9;
+  font-size: 0.95rem;
+}
+
+.footer-separador {
+  border-color: rgba(255, 255, 255, 0.16);
+  margin: 1.25rem 0 0.75rem;
+}
+
+.footer-copy {
+  text-align: center;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+/* Diseño estable de fotos del carrusel */
+.carousel-item {
+  height: 500px;
+}
+
+.carousel-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.logos-marquee {
+  overflow: hidden;
+  background-color: var(--color-tarjeta);
+  border-top: 1px solid var(--color-borde);
+  padding: 1.25rem 0;
+}
+
+.logos-track {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  width: max-content;
+  animation: desplazar-logos 22s linear infinite;
+}
+
+.logos-marquee:hover .logos-track {
+  animation-play-state: paused;
+}
+
+.logos-track img {
+  height: 48px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+@keyframes desplazar-logos {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Diseño Responsivo */
+@media (max-width: 768px) {
+  .carousel-item {
+    height: 320px;
+  }
+
+  .carousel-caption {
+    padding: 0.65rem !important;
+  }
+
+  .carousel-caption h5 {
+    font-size: 0.95rem;
+  }
+
+  .carousel-caption p {
+    font-size: 0.75rem;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .nav-links {
+    display: none;
+  }
+}

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Noticias — Jefatura Civil Parroquia Unión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- Encabezado Institucional por franjas -->
+  <header class="site-header">
+    <div class="banner-verde">
+      <div class="container text-center py-2">
+        <span class="banner-verde-titulo">JEFATURA CIVIL - PARROQUIA UNIÓN</span>
+        <small class="d-block banner-verde-sub">Panel de Edición Exclusiva de Noticias</small>
+      </div>
+    </div>
+
+    <div class="topbar-logos">
+      <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3 py-2">
+        <div class="d-flex align-items-center flex-wrap justify-content-center gap-4 mx-auto">
+          <img src="fotos/sintillo1.png" alt="República Bolivariana de Venezuela">
+          <img src="fotos/sintillo2.png" alt="Gobierno Bolivariano de Lara">
+          <img src="fotos/sintillo3.png" alt="Cintillo Institucional 3">
+          <img src="fotos/sintillo4.png" alt="Cintillo Institucional 4">
+          <img src="fotos/sintillo5.png" alt="Cintillo Institucional 5">
+        </div>
+      </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark nav-roja py-0">
+      <div class="container">
+        <button class="navbar-toggler my-2 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navInstitucional" aria-controls="navInstitucional" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="navInstitucional">
+          <ul class="navbar-nav text-uppercase fw-bold">
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="index.html">VER INICIO</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active px-3 py-3" href="admin-noticias.html">EDITAR NOTICIAS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="servicios.html">SERVICIOS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="contactos.html">CONTACTO</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="subbar-meta">
+      <div class="container d-flex align-items-center justify-content-between py-1">
+        <span id="fecha-actual" class="fecha-texto"></span>
+        <span class="badge-rol">Modo Edición: Solo Noticias</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-section">
+    <div class="container">
+      <div class="admin-header d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+        <div>
+          <span class="eyebrow">Gestión de Contenido Institucional</span>
+          <h1>Editor de Noticias y Jornadas</h1>
+          <p class="mb-0">Agrega, edita o elimina noticias sin modificar el código HTML ni el diseño de la página.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+          <button type="button" class="btn-outline-exec" id="btnExportarHtml">Copiar HTML de Noticias</button>
+          <button type="button" class="btn-secondary-exec" id="btnRestaurarBase">Restaurar Originales</button>
+        </div>
+      </div>
+
+      <div id="alertaEstado" class="alert alert-success d-none" role="alert"></div>
+
+      <div class="admin-grid">
+        <!-- Formulario para crear o editar una noticia -->
+        <section class="editor-card">
+          <h2 id="tituloFormulario">Nueva Noticia</h2>
+          <form id="formNoticia" class="editor-form">
+            <input type="hidden" id="noticiaId">
+
+            <div class="form-group">
+              <label for="tipoNoticia">Ubicación de la noticia</label>
+              <select id="tipoNoticia" required>
+                <option value="tarjeta">Tarjeta en Cuadrícula (Noticias Recientes)</option>
+                <option value="carrusel">Noticia Destacada (Carrusel Principal)</option>
+              </select>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="fechaNoticia">Fecha</label>
+                <input type="text" id="fechaNoticia" placeholder="Ej: 03 de diciembre de 2026" required>
+              </div>
+              <div class="form-group">
+                <label for="etiquetaNoticia">Etiqueta / Categoría</label>
+                <input type="text" id="etiquetaNoticia" placeholder="Ej: Jornada Especial o Comunidad">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="tituloNoticia">Título de la noticia</label>
+              <input type="text" id="tituloNoticia" placeholder="Escribe el titular de la noticia" required>
+            </div>
+
+            <div class="form-group">
+              <label for="imagenNoticia">Ruta o nombre de la imagen</label>
+              <input type="text" id="imagenNoticia" placeholder="Ej: fotos/no2.png" required>
+              <small class="form-help">Usa una imagen dentro de la carpeta <code>fotos/</code> o un enlace válido.</small>
+            </div>
+
+            <div class="form-group">
+              <label for="descripcionNoticia">Resumen / Descripción</label>
+              <textarea id="descripcionNoticia" rows="4" placeholder="Escribe un resumen claro y breve de la jornada o noticia..." required></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="enlaceNoticia">Enlace a la publicación (opcional)</label>
+              <input type="url" id="enlaceNoticia" placeholder="https://www.instagram.com/p/...">
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-2">
+              <button type="submit" class="btn-primary-exec" id="btnGuardar">Guardar Noticia</button>
+              <button type="button" class="btn-cancel-exec d-none" id="btnCancelarEdicion">Cancelar</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Listado de noticias actuales y vista previa -->
+        <section class="listado-card">
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+            <h2 class="mb-0">Noticias Publicadas (<span id="contadorNoticias">0</span>)</h2>
+            <div class="btn-group btn-group-sm" role="group" aria-label="Filtrar noticias">
+              <button type="button" class="btn btn-dark active" data-filtro="todas">Todas</button>
+              <button type="button" class="btn btn-outline-dark" data-filtro="tarjeta">Tarjetas</button>
+              <button type="button" class="btn btn-outline-dark" data-filtro="carrusel">Carrusel</button>
+            </div>
+          </div>
+
+          <div id="listaNoticias" class="noticias-lista"></div>
+        </section>
+      </div>
+
+      <!-- Vista previa en vivo -->
+      <section class="preview-card mt-5">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+          <div>
+            <span class="eyebrow">Vista Previa</span>
+            <h2 class="mb-0">Así se verán las Tarjetas de Noticias</h2>
+          </div>
+        </div>
+        <div id="vistaPreviaTarjetas" class="row g-4"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <h6 class="titulo-pie">Jefatura Civil - Parroquia Unión</h6>
+          <p>Atención e Información Ciudadana - Barquisimeto, Estado Lara</p>
+        </div>
+        <div class="col-md-4 contactos-pie">
+          <a href="https://www.instagram.com/jefaturac.union" target="_blank" rel="noopener noreferrer">
+            <p>@jefaturac.union</p>
+          </a>
+        </div>
+        <div class="col-md-2 contactos-pie">
+          <p>+58 426-7537692</p>
+        </div>
+      </div>
+      <hr class="footer-separador">
+      <p class="footer-copy">© 2026 Jefatura Civil Parroquia Unión</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const STORAGE_KEY = "jefatura_union_noticias_v1";
+
+    const noticiasIniciales = [
+      {
+        id: "dest-1",
+        tipo: "carrusel",
+        fecha: "Diciembre 2026",
+        etiqueta: "Jornada Especial",
+        titulo: "Atención integral de trámites civiles en la parroquia",
+        imagen: "fotos/pp1.jpeg",
+        descripcion: "Trámite ágil de Fe de Vida, Solvencia Moral y Constancias para los habitantes del sector.",
+        enlace: ""
+      },
+      {
+        id: "dest-2",
+        tipo: "carrusel",
+        fecha: "Diciembre 2026",
+        etiqueta: "Comunidad",
+        titulo: "Articulación con consejos comunales y protección ciudadana de Barrio Unión",
+        imagen: "fotos/no4.jpeg",
+        descripcion: "Mesas de trabajo para fortalecer la atención social y la seguridad ciudadana.",
+        enlace: ""
+      },
+      {
+        id: "card-1",
+        tipo: "tarjeta",
+        fecha: "19 de noviembre de 2026",
+        etiqueta: "Jornada Hídrica",
+        titulo: "Hidrolara continúa despliegue con jornada de atención hídrica en comunidades de Unión",
+        imagen: "fotos/Opera Instantánea_2026-12-03_221750_www.instagram.com.png",
+        descripcion: "La Jefatura Civil de la Parroquia Unión llevó a cabo una jornada del Plan Cisterna, atendiendo a la comuna El Che Guevara, sector Portachuelo 1, con más de 80 familias atendidas.",
+        enlace: "https://www.instagram.com/p/Df78D7CI7vx/"
+      },
+      {
+        id: "card-2",
+        tipo: "tarjeta",
+        fecha: "02 de diciembre de 2026",
+        etiqueta: "Seguridad",
+        titulo: "Jornada de atención en el marco de la Gran Misión Cuadrantes de Paz",
+        imagen: "fotos/no2.png",
+        descripcion: "Cumpliendo las instrucciones del Gobernador del estado Lara, Comandante Luis Reyes Reyes, en articulación con el Secretario de Seguridad Ciudadana.",
+        enlace: "https://www.instagram.com/p/DgdfDrMo_hv/"
+      },
+      {
+        id: "card-3",
+        tipo: "tarjeta",
+        fecha: "11 de noviembre de 2026",
+        etiqueta: "Mesa de Trabajo",
+        titulo: "Jefatura Civil presente en mesa de trabajo en la Escuela Bolivariana de las Veritas",
+        imagen: "fotos/no3.png",
+        descripcion: "Articulación institucional en la Parroquia Unión para fortalecer el servicio y la atención directa a los ciudadanos.",
+        enlace: "https://www.instagram.com/p/DfnYLQNIxiz/"
+      }
+    ];
+
+    let filtroActual = "todas";
+
+    const fechaEl = document.getElementById("fecha-actual");
+    if (fechaEl) {
+      fechaEl.textContent = new Date().toLocaleDateString("es-VE", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+
+    function obtenerNoticias() {
+      const guardadas = localStorage.getItem(STORAGE_KEY);
+      if (!guardadas) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(noticiasIniciales));
+        return [...noticiasIniciales];
+      }
+      try {
+        return JSON.parse(guardadas);
+      } catch {
+        return [...noticiasIniciales];
+      }
+    }
+
+    function guardarNoticias(lista) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    }
+
+    function mostrarAlerta(mensaje) {
+      const alerta = document.getElementById("alertaEstado");
+      alerta.textContent = mensaje;
+      alerta.classList.remove("d-none");
+      setTimeout(() => alerta.classList.add("d-none"), 3500);
+    }
+
+    function escapeHtml(texto = "") {
+      return texto
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderizar() {
+      const noticias = obtenerNoticias();
+      const listaEl = document.getElementById("listaNoticias");
+      const previewEl = document.getElementById("vistaPreviaTarjetas");
+      const contadorEl = document.getElementById("contadorNoticias");
+
+      contadorEl.textContent = noticias.length;
+
+      const filtradas = filtroActual === "todas"
+        ? noticias
+        : noticias.filter((n) => n.tipo === filtroActual);
+
+      if (filtradas.length === 0) {
+        listaEl.innerHTML = `<p class="text-muted mb-0">No hay noticias en esta categoría.</p>`;
+      } else {
+        listaEl.innerHTML = filtradas.map((item) => `
+          <article class="noticia-item">
+            <div class="noticia-item-top">
+              <span class="tipo-pill ${item.tipo === "carrusel" ? "pill-carrusel" : "pill-tarjeta"}">
+                ${item.tipo === "carrusel" ? "Carrusel" : "Tarjeta"}
+              </span>
+              <small class="text-muted">${escapeHtml(item.fecha || "Sin fecha")}</small>
+            </div>
+            <h3 class="h6 fw-bold mt-2 mb-1">${escapeHtml(item.titulo)}</h3>
+            <p class="small text-muted mb-2">${escapeHtml(item.descripcion)}</p>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-outline-dark" onclick="editarNoticia('${item.id}')">Editar</button>
+              <button type="button" class="btn btn-sm btn-outline-danger" onclick="eliminarNoticia('${item.id}')">Eliminar</button>
+            </div>
+          </article>
+        `).join("");
+      }
+
+      const tarjetas = noticias.filter((n) => n.tipo === "tarjeta");
+      previewEl.innerHTML = tarjetas.map((item) => `
+        <div class="col-md-4">
+          <article class="card h-100 shadow-sm border-0">
+            <img src="${escapeHtml(item.imagen)}" class="card-img-top preview-img" alt="${escapeHtml(item.titulo)}" onerror="this.src='fotos/no2.png'">
+            <div class="card-body d-flex flex-column">
+              <small class="text-muted mb-1">${escapeHtml(item.fecha)}</small>
+              <h3 class="h6 fw-bold">${escapeHtml(item.titulo)}</h3>
+              <p class="card-text text-muted small flex-grow-1">${escapeHtml(item.descripcion)}</p>
+              ${item.enlace
+                ? `<a href="${escapeHtml(item.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-danger mt-2 align-self-start">Ver Noticia</a>`
+                : ""}
+            </div>
+          </article>
+        </div>
+      `).join("");
+    }
+
+    function limpiarFormulario() {
+      document.getElementById("formNoticia").reset();
+      document.getElementById("noticiaId").value = "";
+      document.getElementById("tituloFormulario").textContent = "Nueva Noticia";
+      document.getElementById("btnGuardar").textContent = "Guardar Noticia";
+      document.getElementById("btnCancelarEdicion").classList.add("d-none");
+    }
+
+    window.editarNoticia = function(id) {
+      const noticias = obtenerNoticias();
+      const item = noticias.find((n) => n.id === id);
+      if (!item) return;
+
+      document.getElementById("noticiaId").value = item.id;
+      document.getElementById("tipoNoticia").value = item.tipo;
+      document.getElementById("fechaNoticia").value = item.fecha || "";
+      document.getElementById("etiquetaNoticia").value = item.etiqueta || "";
+      document.getElementById("tituloNoticia").value = item.titulo;
+      document.getElementById("imagenNoticia").value = item.imagen;
+      document.getElementById("descripcionNoticia").value = item.descripcion;
+      document.getElementById("enlaceNoticia").value = item.enlace || "";
+
+      document.getElementById("tituloFormulario").textContent = "Editando Noticia";
+      document.getElementById("btnGuardar").textContent = "Actualizar Noticia";
+      document.getElementById("btnCancelarEdicion").classList.remove("d-none");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.eliminarNoticia = function(id) {
+      if (!confirm("¿Deseas eliminar esta noticia?")) return;
+      const filtradas = obtenerNoticias().filter((n) => n.id !== id);
+      guardarNoticias(filtradas);
+      renderizar();
+      mostrarAlerta("Noticia eliminada correctamente.");
+    };
+
+    document.getElementById("formNoticia").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const idExistente = document.getElementById("noticiaId").value;
+      const noticias = obtenerNoticias();
+
+      const datos = {
+        id: idExistente || "noticia-" + Date.now(),
+        tipo: document.getElementById("tipoNoticia").value,
+        fecha: document.getElementById("fechaNoticia").value.trim(),
+        etiqueta: document.getElementById("etiquetaNoticia").value.trim() || "Comunidad",
+        titulo: document.getElementById("tituloNoticia").value.trim(),
+        imagen: document.getElementById("imagenNoticia").value.trim(),
+        descripcion: document.getElementById("descripcionNoticia").value.trim(),
+        enlace: document.getElementById("enlaceNoticia").value.trim()
+      };
+
+      if (idExistente) {
+        const indice = noticias.findIndex((n) => n.id === idExistente);
+        if (indice !== -1) noticias[indice] = datos;
+        mostrarAlerta("Noticia actualizada con éxito.");
+      } else {
+        noticias.unshift(datos);
+        mostrarAlerta("Nueva noticia agregada con éxito.");
+      }
+
+      guardarNoticias(noticias);
+      limpiarFormulario();
+      renderizar();
+    });
+
+    document.getElementById("btnCancelarEdicion").addEventListener("click", limpiarFormulario);
+
+    document.getElementById("btnRestaurarBase").addEventListener("click", function() {
+      if (!confirm("¿Restaurar las noticias originales?")) return;
+      guardarNoticias([...noticiasIniciales]);
+      limpiarFormulario();
+      renderizar();
+      mostrarAlerta("Se restauraron las noticias originales.");
+    });
+
+    document.getElementById("btnExportarHtml").addEventListener("click", function() {
+      const noticias = obtenerNoticias();
+      const tarjetasHtml = noticias
+        .filter((n) => n.tipo === "tarjeta")
+        .map((n) => `          <div class="col-md-4">
+            <article class="card h-100 shadow-sm border-0 noticia-card">
+              <img src="${escapeHtml(n.imagen)}" class="card-img-top" alt="${escapeHtml(n.titulo)}">
+              <div class="card-body d-flex flex-column">
+                <small class="text-muted mb-1">${escapeHtml(n.fecha)}</small>
+                <h3 class="h5 fw-bold">${escapeHtml(n.titulo)}</h3>
+                <p class="card-text text-muted small flex-grow-1">${escapeHtml(n.descripcion)}</p>
+                ${n.enlace ? `<a href="${escapeHtml(n.enlace)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-danger mt-2 align-self-start">Ver noticia</a>` : ""}
+              </div>
+            </article>
+          </div>`)
+        .join("\n");
+
+      navigator.clipboard?.writeText(tarjetasHtml);
+      mostrarAlerta("Código HTML de las tarjetas de noticias copiado al portapapeles.");
+    });
+
+    document.querySelectorAll("[data-filtro]").forEach((btn) => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("[data-filtro]").forEach((b) => {
+          b.classList.remove("btn-dark", "active");
+          b.classList.add("btn-outline-dark");
+        });
+        this.classList.remove("btn-outline-dark");
+        this.classList.add("btn-dark", "active");
+        filtroActual = this.dataset.filtro;
+        renderizar();
+      });
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>

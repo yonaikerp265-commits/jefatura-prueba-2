@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jefatura Civil - Barrio Unión</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Encabezado Institucional por franjas -->
+  <header class="site-header">
+    <!-- Franja superior verde -->
+    <div class="banner-verde">
+      <div class="container text-center py-2">
+        <span class="banner-verde-titulo">JEFATURA CIVIL - PARROQUIA UNIÓN</span>
+        <small class="d-block banner-verde-sub">Atención y Servicio al Ciudadano</small>
+      </div>
+    </div>
+
+    <!-- Franja de cintillos / logos -->
+    <div class="topbar-logos">
+      <div class="container d-flex align-items-center justify-content-between flex-wrap gap-3 py-2">
+        <div class="d-flex align-items-center flex-wrap justify-content-center gap-4 mx-auto">
+          <img src="fotos/sintillo1.png" alt="República Bolivariana de Venezuela">
+          <img src="fotos/sintillo2.png" alt="Gobierno Bolivariano de Lara">
+          <img src="fotos/sintillo3.png" alt="Cintillo Institucional 3">
+          <img src="fotos/sintillo4.png" alt="Cintillo Institucional 4">
+          <img src="fotos/sintillo5.png" alt="Cintillo Institucional 5">
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra de navegación roja -->
+    <nav class="navbar navbar-expand-lg navbar-dark nav-roja py-0">
+      <div class="container">
+        <button class="navbar-toggler my-2 ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navInstitucional" aria-controls="navInstitucional" aria-expanded="false" aria-label="Alternar navegación">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse justify-content-between" id="navInstitucional">
+          <ul class="navbar-nav text-uppercase fw-bold">
+            <li class="nav-item">
+              <a class="nav-link active px-3 py-3" href="index.html">INICIO</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="servicios.html">SERVICIOS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="nosotros.html">NOSOTROS</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="contactos.html">CONTACTO</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link px-3 py-3" href="admin.html">ADMINISTRAR</a>
+            </li>
+          </ul>
+
+          <a href="servicios.html" class="nav-search-btn px-3 py-3 text-white text-decoration-none" aria-label="Buscar trámites">
+            🔍
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Barra gris: fecha e íconos sociales -->
+    <div class="subbar-meta">
+      <div class="container d-flex align-items-center justify-content-between py-1">
+        <span id="fecha-actual" class="fecha-texto">jueves, 3 de diciembre de 2026</span>
+        <div class="social-boxes d-flex align-items-center gap-1">
+          <a href="https://www.instagram.com/jefaturacivildeunion?utm_source=ig_web_button_share_sheet&gwpx=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
+          <a href="contactos.html" aria-label="Contacto">✉</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         SECCIÓN 1: HERO CENTRADO
+         ========================================================= -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content text-center mx-auto">
+          <h1 class="principalletra">JEFATURA CIVIL PARROQUIA UNIÓN</h1>
+          <p>
+            Servicios de cuidado y atención a todo el que lo necesite
+          </p>
+          <div class="hero-actions justify-content-center">
+            <a href="servicios.html" class="btn-custom-primary">Qué ofrecemos</a>
+            <a href="nosotros.html" class="btn-custom-secondary">Saber más</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECCIÓN 2: NOTICIAS DESTACADAS (CARRUSEL + TARJETAS)
+         ========================================================= -->
+    <section class="seccion-noticias py-5">
+      <div class="container">
+        <div class="text-center mb-4">
+          <h2 class="fw-bold">Noticias y Jornadas Comunitarias</h2>
+          <p class="text-muted">Información reciente, operativos y actividades en la Parroquia Unión</p>
+        </div>
+
+        <!-- Carrusel de Noticias Destacadas -->
+        <div id="carruselNoticias" class="carousel slide mb-5 shadow rounded-4 overflow-hidden" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#carruselNoticias" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Noticia 1"></button>
+            <button type="button" data-bs-target="#carruselNoticias" data-bs-slide-to="1" aria-label="Noticia 2"></button>
+            <button type="button" data-bs-target="#carruselNoticias" data-bs-slide-to="2" aria-label="Noticia 3"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <!-- Noticia destacada 1 -->
+            <div class="carousel-item active">
+              <img src="fotos/pp1.jpeg" class="d-block w-100" alt="Jornada de atención ciudadana">
+              <div class="carousel-caption d-block bg-dark bg-opacity-75 rounded-3 p-3">
+                <span class="badge bg-danger mb-1">Jornada Especial</span>
+                <h5 class="fw-bold mb-1">Atención integral de trámites civiles en la parroquia</h5>
+                <p class="small mb-0">Trámite ágil de Fe de Vida, Solvencia Moral y Constancias para los habitantes del sector.</p>
+              </div>
+            </div>
+
+            <!-- Noticia destacada 2 -->
+            <div class="carousel-item">
+              <img src="fotos/no4.jpeg" class="d-block w-100" alt="Articulación comunitaria">
+              <div class="carousel-caption d-block bg-dark bg-opacity-75 rounded-3 p-3">
+                <span class="badge bg-success mb-1">Comunidad</span>
+                <h5 class="fw-bold mb-1">Articulación con consejos comunales y proteccion ciudadana de Barrio Unión</h5>
+                <p class="small mb-0">Mesas de trabajo para fortalecer la atención social y la seguridad ciudadana.</p>
+              </div>
+            </div>
+
+            <!-- Noticia destacada 3 -->
+            <div class="carousel-item">
+              <img src="fotos/not4.jpeg" class="d-block w-100" alt="Horarios de atención">
+              <div class="carousel-caption d-block bg-dark bg-opacity-75 rounded-3 p-3">
+                <span class="badge bg-warning text-dark mb-1">Aviso Oficial</span>
+                <h5 class="fw-bold mb-1">Horarios de recepción de documentos y permisos</h5>
+                <p class="small mb-0">Acude con tus recaudos completos de lunes a viernes en nuestra sede parroquial.</p>
+              </div>
+            </div>
+          </div>
+
+          <button class="carousel-control-prev" type="button" data-bs-target="#carruselNoticias" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Anterior</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#carruselNoticias" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Siguiente</span>
+          </button>
+        </div>
+
+        <!-- Cuadrícula de Noticias Recientes -->
+        <div class="row g-4">
+          <!-- Tarjeta de Noticia 1 -->
+          <div class="col-md-4">
+            <article class="card h-100 shadow-sm border-0 noticia-card">
+              <img src="fotos/Opera Instantánea_2026-12-03_221750_www.instagram.com.png" class="card-img-top" alt="Noticia 1">
+              <div class="card-body d-flex flex-column">
+                <!--Fecha de la noticia-->
+                <small class="text-muted mb-1">19 de noviembre de 2026</small>
+                <!--tituoo de la noticia-->
+                <h3 class="h5 fw-bold">Hidrioven Continua despliegue con jornada de atencion hidrica en comunidades de Union</h3>
+                <p class="card-text text-muted small flex-grow-1">
+                  <!--corta descripcion-->
+                  La Jefatura Civil de la Parroquia Unión, se llevó a cabo una jornada del Plan Cisterna, atendiendo a la comuna El Che Guevara, sector Portachuelo 1, con un total de más de 80 familias atendidas.
+
+                </p>
+                <!--enlace a la noticia-->
+                <a href="https://www.instagram.com/p/Df78D7CI7vx/?utm_source=ig_web_button_share_sheet&lqvp=MzRlODBiNWFlZA==" class="btn btn-sm btn-outline-danger mt-2 align-self-start">Ver Noticia</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tarjeta de Noticia 2 -->
+          <div class="col-md-4">
+            <article class="card h-100 shadow-sm border-0 noticia-card">
+              <img src="fotos/no2.png" class="card-img-top" alt="Noticia 2">
+              <div class="card-body d-flex flex-column">
+                <small class="text-muted mb-1">02 de diciembre de 2026</small>
+                <h3 class="h5 fw-bold">Jornada de atencion en el Marco de la grn comision cuadrantes de paz</h3>
+                <p class="card-text text-muted small flex-grow-1">
+                  Cumpliendo las instrucciones del Gobernador del estado Lara, Comandante Luis Reyes Reyes, en articulación con el Secretario de Seguridad Ciudadana...
+                </p>
+                <a href="https://www.instagram.com/p/DgdfDrMo_hv/?utm_source=ig_web_button_share_sheet&jplx=MzRlODBiNWFlZA==" class="btn btn-sm btn-outline-danger mt-2 align-self-start">Ver noticia</a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tarjeta de Noticia 3 -->
+          <div class="col-md-4">
+            <article class="card h-100 shadow-sm border-0 noticia-card">
+              <img src="fotos/no3.png" class="card-img-top" alt="Noticia 3">
+              <div class="card-body d-flex flex-column">
+                <small class="text-muted mb-1">11 de noviembre de 2026</small>
+                <h3 class="h5 fw-bold">jefatura civil presente en mesa de trabajo en las instalaciones de la Escuela Bolivariana de las Veritas de la Parroquia Union</h3>
+                <p class="card-text text-muted small flex-grow-1">
+                  Cumpliendo Instrucciones del Gobernador, Comandante Luis Reyes Reyes; el G/B César Figueira, Secretario de Seguridad y Paz; la Abg. Maritza Mendoza, Directora de Asuntos Civiles; y la Abg. Anarosa Sánchez, Prefecta del Municipio Iribarren.
+                </p>
+                <a href="https://www.instagram.com/p/DfnYLQNIxiz/?utm_source=ig_web_copy_link&hvrq=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-danger mt-2 align-self-start">Ver noticia</a>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer class="footer-custom">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-md-6">
+          <h6 class="titulo-pie">Jefatura Civil - Parroquia Unión</h6>
+          <p>Atención e Información Ciudadana - Barquisimeto, Estado Lara</p>
+        </div>
+        
+        <div class="col-md-4 contactos-pie">
+          <a href="https://www.instagram.com/jefaturacivildeunion?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">
+            <p>@jefaturacivildeunion</p>
+          </a>
+        </div>
+
+        <div class="col-md-2 contactos-pie">
+          <p>+58 426-7537692</p>
+        </div>
+      </div>
+
+      <hr class="footer-separador">
+      <p class="footer-copy">© 2026 Jefatura Civil Parroquia Unión</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const fechaEl = document.getElementById("fecha-actual");
+    if (fechaEl) {
+      const hoy = new Date();
+      fechaEl.textContent = hoy.toLocaleDateString("es-VE", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+    }
+  </script>
+</body>
+</html>
